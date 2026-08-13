@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turn Your LinkedIn From Invisible to Influential</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #ffffff 100%);
+            color: #1c1b1b;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 96px 64px;
+        }
+
+        .hero-wrapper {
+            display: flex;
+            gap: 64px;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-content {
+            flex: 1;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Decorative background elements */
+        .bg-decoration-1 {
+            position: absolute;
+            top: -96px;
+            left: -96px;
+            width: 384px;
+            height: 384px;
+            background: rgba(0, 91, 161, 0.05);
+            border-radius: 9999px;
+            filter: blur(32px);
+            pointer-events: none;
+        }
+
+        .bg-decoration-2 {
+            position: absolute;
+            bottom: 0;
+            right: -96px;
+            width: 384px;
+            height: 384px;
+            background: rgba(0, 98, 119, 0.05);
+            border-radius: 9999px;
+            filter: blur(32px);
+            pointer-events: none;
+        }
+
+        /* Tagline pill */
+        .tagline-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 91, 161, 0.1);
+            padding: 8px 16px 8px 16px;
+            border-radius: 9999px;
+            margin-bottom: 24px;
+        }
+
+        .tagline-pill-icon {
+            width: 13.333px;
+            height: 8px;
+        }
+
+        .tagline-pill-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: #004379;
+            letter-spacing: 0.7px;
+            line-height: 1.4;
+        }
+
+        /* Main heading */
+        .main-heading {
+            font-size: 48px;
+            font-weight: 800;
+            letter-spacing: -0.96px;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        .main-heading .highlight {
+            color: #004379;
+            position: relative;
+        }
+
+        .main-heading .highlight.invisible {
+            text-decoration: underline wavy #ffd700;
+            text-underline-offset: 4px;
+        }
+
+        /* Description text */
+        .description {
+            font-size: 18px;
+            color: #414751;
+            line-height: 1.6;
+            margin-bottom: 32px;
+            max-width: 672px;
+        }
+
+        /* Button container */
+        .button-container {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 16px 32px;
+            border-radius: 9999px;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.7px;
+            cursor: pointer;
+            border: none;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        .btn-primary {
+            background: #004379;
+            color: white;
+            box-shadow: 0px 8px 8px rgba(0, 91, 161, 0.15);
+        }
+
+        .btn-primary:hover {
+            background: #003560;
+            transform: translateY(-2px);
+            box-shadow: 0px 12px 16px rgba(0, 91, 161, 0.2);
+        }
+
+        .btn-secondary {
+            background: #fcf9f8;
+            color: #004379;
+            border: 1px solid rgba(193, 199, 210, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: #f5f0ea;
+            transform: translateY(-2px);
+        }
+
+        .btn-arrow {
+            display: inline-block;
+        }
+
+        /* Hero image section */
+        .hero-image {
+            flex: 1;
+            position: relative;
+            height: 378px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .dashboard-card {
+            background: white;
+            border: 1px solid rgba(193, 199, 210, 0.2);
+            border-radius: 16px;
+            padding: 9px;
+            box-shadow: 0px 20px 40px rgba(0, 91, 161, 0.12);
+            transform: rotate(1deg);
+            width: 100%;
+            max-width: 510px;
+            overflow: hidden;
+        }
+
+        .dashboard-image {
+            width: 100%;
+            height: 360px;
+            background: linear-gradient(135deg, #e8f2f8 0%, #f0f7fc 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #666;
+            position: relative;
+        }
+
+        .dashboard-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        /* Form section - hidden by default */
+        .form-section {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            backdrop-filter: blur(4px);
+        }
+
+        .form-section.active {
+            display: flex;
+        }
+
+        .form-container {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0px 20px 60px rgba(0, 0, 0, 0.15);
+            position: relative;
+        }
+
+        .form-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: #666;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .form-close:hover {
+            color: #000;
+        }
+
+        .form-header {
+            margin-bottom: 32px;
+        }
+
+        .form-header h2 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1c1b1b;
+            margin-bottom: 8px;
+        }
+
+        .form-header p {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #1c1b1b;
+            margin-bottom: 8px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid rgba(193, 199, 210, 0.3);
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #004379;
+            box-shadow: 0 0 0 3px rgba(0, 67, 121, 0.1);
+        }
+
+        .form-group input::placeholder {
+            color: #999;
+        }
+
+        .form-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 32px;
+        }
+
+        .form-buttons button {
+            flex: 1;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        .btn-submit {
+            background: #004379;
+            color: white;
+        }
+
+        .btn-submit:hover {
+            background: #003560;
+        }
+
+        .btn-submit:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .btn-cancel {
+            background: #f0f0f0;
+            color: #666;
+        }
+
+        .btn-cancel:hover {
+            background: #e0e0e0;
+        }
+
+        .message {
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-top: 16px;
+            font-size: 14px;
+            text-align: center;
+            display: none;
+        }
+
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            display: block;
+        }
+
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            display: block;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-wrapper {
+                gap: 40px;
+            }
+
+            .container {
+                padding: 64px 32px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 48px 24px;
+            }
+
+            .hero-wrapper {
+                flex-direction: column;
+                gap: 32px;
+            }
+
+            .main-heading {
+                font-size: 36px;
+            }
+
+            .description {
+                font-size: 16px;
+            }
+
+            .button-container {
+                justify-content: center;
+            }
+
+            .hero-image {
+                height: 300px;
+            }
+
+            .form-container {
+                padding: 32px 24px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 32px 16px;
+            }
+
+            .main-heading {
+                font-size: 28px;
+            }
+
+            .description {
+                font-size: 14px;
+            }
+
+            .button-container {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .tagline-pill {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-decoration-1"></div>
+    <div class="bg-decoration-2"></div>
+
+    <div class="container">
+        <div class="hero-wrapper">
+            <!-- Left content section -->
+            <div class="hero-content">
+                <!-- Tagline pill -->
+                <div class="tagline-pill">
+                    <svg class="tagline-pill-icon" viewBox="0 0 13 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M1 4H12M8 1L11 4L8 7" stroke="#004379" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="tagline-pill-text">From 0 to hero on LinkedIn — without confusion, guesswork, or wasting months figuring it out alone.</span>
+                </div>
+
+                <!-- Main heading -->
+                <h1 class="main-heading">
+                    Turn Your LinkedIn<br>
+                    From <span class="highlight invisible">Invisible</span> to<br>
+                    <span class="highlight">Influential</span>
+                </h1>
+
+                <!-- Description -->
+                <p class="description">
+                    We don't just 'optimize profiles.' We build your personal brand from scratch — with strategy, content, and consistency that actually gets you seen.
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="button-container">
+                    <a href="https://payments.cashfree.com/forms/getaudit" class="btn btn-primary" target="_blank">
+                        Get Your Profile Audit
+                        <svg class="btn-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M2 8H14M10 4L14 8L10 12" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                    <button class="btn btn-secondary" onclick="openFormModal()">
+                        Start Growing Today
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right image section -->
+            <div class="hero-image">
+                <div class="dashboard-card">
+                    <div class="dashboard-image">
+                        <svg width="100%" height="100%" viewBox="0 0 510 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Placeholder for dashboard graphic -->
+                            <defs>
+                                <linearGradient id="dashGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#e8f2f8;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#f0f7fc;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                            <rect width="510" height="360" fill="url(#dashGradient)"/>
+                            
+                            <!-- Dashboard elements -->
+                            <circle cx="80" cy="80" r="12" fill="#004379" opacity="0.3"/>
+                            <circle cx="450" cy="320" r="8" fill="#004379" opacity="0.2"/>
+                            
+                            <!-- Growth curve -->
+                            <path d="M 80 280 Q 150 220, 220 180 T 360 120 T 450 80" stroke="#004379" stroke-width="3" fill="none" opacity="0.6"/>
+                            
+                            <!-- Title -->
+                            <text x="40" y="40" font-family="Inter" font-size="24" font-weight="700" fill="#004379">
+                                LinkedGrowth
+                            </text>
+                            <text x="40" y="70" font-family="Inter" font-size="18" font-weight="600" fill="#1c1b1b">
+                                Landing Page
+                            </text>
+                            
+                            <!-- Info text -->
+                            <text x="40" y="310" font-family="Inter" font-size="12" fill="#666">
+                                Personal networking and opportunities
+                            </text>
+                            <text x="40" y="330" font-family="Inter" font-size="12" fill="#666">
+                                to for your right niche is.
+                            </text>
+                            
+                            <!-- Button -->
+                            <rect x="40" y="345" width="80" height="32" rx="6" fill="#004379"/>
+                            <text x="80" y="365" font-family="Inter" font-size="12" font-weight="600" fill="white" text-anchor="middle">
+                                Learn More
+                            </text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Form Modal -->
+    <div class="form-section" id="formModal">
+        <div class="form-container">
+            <button class="form-close" onclick="closeFormModal()">&times;</button>
+            
+            <div class="form-header">
+                <h2>Start Your Growth Journey</h2>
+                <p>Fill in your details to get started</p>
+            </div>
+
+            <form id="auditForm" onsubmit="handleFormSubmit(event)">
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input 
+                        type="text" 
+                        id="name" 
+                        name="name" 
+                        placeholder="John Doe" 
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        placeholder="john@example.com" 
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input 
+                        type="tel" 
+                        id="phone" 
+                        name="phone" 
+                        placeholder="+91 9876543210" 
+                        required
+                    >
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" class="btn-submit" id="submitBtn">Submit</button>
+                    <button type="button" class="btn-cancel" onclick="closeFormModal()">Cancel</button>
+                </div>
+
+                <div class="message" id="formMessage"></div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const APPSCRIPT_URL = 'https://script.google.com/macros/s/AKfycbznm0TxJ-1ecHLBUf0A4SmgDJ7wIUj03mstYyUPD62DPnlHk5lkjcw4J68RST34OkWD2Q/exec';
+
+        function openFormModal() {
+            document.getElementById('formModal').classList.add('active');
+        }
+
+        function closeFormModal() {
+            document.getElementById('formModal').classList.remove('active');
+            document.getElementById('auditForm').reset();
+            document.getElementById('formMessage').className = 'message';
+            document.getElementById('formMessage').textContent = '';
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const submitBtn = document.getElementById('submitBtn');
+            const messageEl = document.getElementById('formMessage');
+
+            // Validate
+            if (!name || !email || !phone) {
+                messageEl.className = 'message error';
+                messageEl.textContent = 'Please fill in all fields';
+                return;
+            }
+
+            // Disable button during submission
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting...';
+
+            // Build URL with query parameters
+            const params = new URLSearchParams({ name, email, phone });
+            const url = APPSCRIPT_URL + '?' + params.toString();
+
+            // Fetch with GET and no-cors
+            fetch(url, {
+                method: 'GET',
+                mode: 'no-cors'
+            })
+            .then(() => {
+                // Success - response is opaque, but we assume it worked
+                showSuccess();
+            })
+            .catch((error) => {
+                // Error
+                showError();
+                console.error('Error:', error);
+            })
+            .finally(() => {
+                // Re-enable button
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Submit';
+            });
+        }
+
+        function showSuccess() {
+            const messageEl = document.getElementById('formMessage');
+            messageEl.className = 'message success';
+            messageEl.textContent = '✓ Form submitted successfully! Your details have been saved.';
+            
+            document.getElementById('auditForm').reset();
+            
+            // Close modal after 2 seconds
+            setTimeout(() => {
+                closeFormModal();
+            }, 2000);
+        }
+
+        function showError() {
+            const messageEl = document.getElementById('formMessage');
+            messageEl.className = 'message error';
+            messageEl.textContent = '✗ Error submitting form. Please try again.';
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('formModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeFormModal();
+            }
+        });
+    </script>
+</body>
+</html>
